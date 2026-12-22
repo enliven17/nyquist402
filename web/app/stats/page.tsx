@@ -38,7 +38,7 @@ export default function StatsSection() {
       if (r.ok) { setData(r.stats); setError(undefined); } else setError(r.error);
     }).catch(() => live && setError("Stats unavailable"));
     load();
-    const timer = setInterval(load, 30_000);
+    const timer = setInterval(() => { if (!document.hidden) load(); }, 60_000);
     return () => { live = false; clearInterval(timer); };
   }, [near]);
 
@@ -47,7 +47,7 @@ export default function StatsSection() {
      <div className="wrap">
       <header className="st-head">
         <h2 className="h-lg" data-split>Live on<br />Stellar testnet.</h2>
-        <p>Every number below is read from the protected escrow's contract events and refreshes every 30 seconds.</p>
+        <p>Every number below is read from the protected escrow's contract events and refreshes every minute.</p>
         {!data && !error && <p className="st-meta"><Sk w={320} h={12} /></p>}
         {data && <p className="st-meta">
           <a href={`${EXPERT}/contract/${data.contractId}`} target="_blank" rel="noreferrer">{short(data.contractId)} ↗</a>

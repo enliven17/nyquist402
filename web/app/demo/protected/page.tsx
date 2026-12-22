@@ -53,7 +53,7 @@ export default function ProtectedDemo() {
     if(!address) return;
     let active=true;
     const read=()=>void post({operation:"usdc_status",address}).then(r=>{if(active)setAssetStatus(r);}).catch(e=>{if(active)setError(message(e));});
-    read();const timer=setInterval(read,10000);
+    read();const timer=setInterval(()=>{if(!document.hidden)read();},30000);
     return ()=>{active=false;clearInterval(timer);};
   },[address,reload]);
   useEffect(() => {
@@ -84,7 +84,7 @@ export default function ProtectedDemo() {
         }
       } catch (e) { if (active && !controller.signal.aborted) setError(message(e)); }
     }
-    void read(); const timer = setInterval(() => void read(), 5000);
+    void read(); const timer = setInterval(() => { if (!document.hidden) void read(); }, 10000);
     return () => { active = false; controller.abort(); clearInterval(timer); };
   }, [paymentId, offset, reload]);
   function remember(record: HistoryRecord) {

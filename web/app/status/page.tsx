@@ -29,7 +29,7 @@ export default function StatusPage() {
     let live = true;
     const run = () => load(days).then(d => { if (live) { setData(d); setError(undefined); } }).catch(e => live && setError(String(e.message ?? e)));
     run();
-    const timer = setInterval(run, 60_000);
+    const timer = setInterval(() => { if (!document.hidden) run(); }, 60_000);
     return () => { live = false; clearInterval(timer); };
   }, [days]);
 
